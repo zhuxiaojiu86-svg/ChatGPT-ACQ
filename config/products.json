@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "mode": "observe-only",
+  "note": "空白观察目录模板。只填入模块实际观察到的商品元数据；不要把猜测的商品 ID 当成真实数据。",
+  "items": []
+}

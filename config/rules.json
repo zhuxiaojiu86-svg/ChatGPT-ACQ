@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "mode": "observe-only",
+  "profile": "balanced-observe",
+  "enabled": true,
+  "limit": 30,
+  "note": "本模块严格只读观察，不执行响应改写。规则仅用于本地报告高亮标记（highlight）或过滤降噪（ignore）；运行时优先读取手机本地 $persistentStore（键 chatgpt.acq.config.v1）。",
+  "rules": []
+}

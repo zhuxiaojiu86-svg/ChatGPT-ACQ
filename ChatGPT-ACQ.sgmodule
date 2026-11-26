@@ -1,0 +1,19 @@
+#!name=ChatGPT-ACQ iOS
+#!desc=v0.2.0 只读被动观察 ChatGPT iOS 订阅与定价相关 HTTPS 响应；收敛路径避免缓冲流式对话，支持本机报告页（零 JS）、服务端 JSON 导出、逐次响应诊断与本地分类/过滤规则，严格原样透传不改写响应
+#!category=工具
+#!system=ios
+
+[Rule]
+# 拦截 UDP 443，促使支持回退的 HTTP/3 (QUIC) 请求改走 TCP，以便 Shadowrocket HTTPS 解密生效。
+# 注意：该规则作用于当前配置下的全局 UDP 443 流量，可能影响其他 App 的 HTTP/3 性能或连通性。
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+
+[Script]
+# 被动只读观察：仅匹配订阅/账单/商品/定价相关路径，避免缓冲 SSE 对话流；脚本严格 $done({}) 原样透传
+chatgpt-acq = type=http-response,pattern=^https:\/\/(?:api\.openai\.com|chatgpt\.com|ios\.chat\.openai\.com)\/[^?#]*(?:billing|subscription|subscriptions|product|products|purchase|purchases|storekit|pricing|plan|plans|entitlement|entitlements|checkout|iap|offer|offers|payment|payments|accounts\/check),requires-body=1,max-size=0,timeout=10,script-path=https://cdn.jsdelivr.net/gh/zhuxiaojiu86-svg/ChatGPT-ACQ@v0.2.0/scripts/chatgpt-acq.js
+
+# 本机管理与报告页：在 Safari 访问 https://chatgpt.com/chatgpt-acq-report（支持 ?format=json 导出与本地规则 POST 表单）
+chatgpt-acq-report = type=http-request,pattern=^https:\/\/chatgpt\.com\/chatgpt-acq-report\/?(?:\?.*)?$,requires-body=1,max-size=0,timeout=10,script-path=https://cdn.jsdelivr.net/gh/zhuxiaojiu86-svg/ChatGPT-ACQ@v0.2.0/scripts/chatgpt-report.js
+
+[MITM]
+hostname = %APPEND% api.openai.com, chatgpt.com, ios.chat.openai.com
